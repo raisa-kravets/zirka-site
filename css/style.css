@@ -317,3 +317,8 @@ p{max-width:72ch}
 .workshop-filters{display:none}
 .workshop-enhanced .workshop-filters{display:flex}
 @media(min-width:601px){.workshop-grid.is-filtered{grid-template-columns:minmax(0,780px)}.workshop-grid.is-filtered .workshop-card:not([hidden]){display:grid;grid-template-columns:minmax(0,265px) minmax(0,1fr);align-items:stretch}.workshop-grid.is-filtered .workshop-preview{aspect-ratio:4/3;border-bottom:0;border-right:1px solid var(--line)}.workshop-grid.is-filtered .workshop-card-copy{justify-content:center;padding:20px 24px}.workshop-grid.is-filtered .workshop-open{margin-top:0}}
+
+/* Keep navigation focused while secondary pages are awaiting content. */
+.footer-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:30px}
+.footer-grid>div:nth-child(2) nav{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;row-gap:8px}
+@media(max-width:650px){.footer-grid{grid-template-columns:1fr;gap:22px}.footer-grid>div:first-child{grid-column:auto}.footer-grid>div:nth-child(2) nav{column-gap:16px;row-gap:7px}}
