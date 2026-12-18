@@ -73,11 +73,11 @@ p{max-width:72ch}
 .feature-copy p{margin:16px 0 24px;max-width:55ch}
 .about-band{background:var(--cream);padding:44px 0;margin-top:36px}
 .about-band p{margin:14px 0 18px}
-.page-intro{background:var(--cream);padding:30px 0 46px;border-bottom:1px solid var(--line)}
+.page-intro{background:var(--cream);border-bottom:1px solid var(--line);padding:26px 0 30px}
 .breadcrumb{display:inline-block;font-size:13px;color:var(--red);margin-bottom:18px}
 .breadcrumb:hover{text-decoration:underline}
-.page-intro h1{font-size:clamp(2.2rem,4.6vw,4rem);max-width:1000px;margin-bottom:14px}
-.page-intro p{font-size:1.08rem;max-width:72ch}
+.page-intro h1{font-size:clamp(2.35rem,3.75vw,3.5rem);margin:0 0 12px}
+.page-intro p{font-size:clamp(1rem,1.55vw,1.18rem);max-width:90ch}
 .jump-links{display:flex;flex-wrap:wrap;gap:10px;padding-bottom:14px}
 .jump-links a{border:1px solid var(--line);padding:9px 15px;font-size:14px;font-weight:600}
 .jump-links a:hover{color:var(--red);border-color:var(--red)}
@@ -168,7 +168,7 @@ p{max-width:72ch}
  .feature-photo{min-height:0;max-height:320px}
  .feature-photo img{height:auto;max-height:320px}
  .feature-copy{padding:24px 20px}
- .page-intro{padding:22px 0 30px}
+ .page-intro{padding:21px 0 24px}
  .page-intro p{font-size:1rem}
  .work-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px}
  .work figcaption h3{font-size:1rem}
