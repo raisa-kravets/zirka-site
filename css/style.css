@@ -192,16 +192,16 @@ p{max-width:72ch}
 
 /* Integrated geometry introduction and calculator */
 .geometry-intro{background:var(--cream);border-bottom:1px solid var(--line)}
-.geometry-intro-inner{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:22px}
+.geometry-intro-inner{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:clamp(24px,3.5vw,48px);align-items:center;padding-block:14px}
 .geometry-intro-photo{overflow:hidden;background:#d5c0a3;aspect-ratio:4/3}
 .geometry-intro-photo img{width:100%;height:100%;object-fit:cover}
 .geometry-intro-copy{padding-block:12px;min-width:0}
-.geometry-intro-copy h1{font-size:clamp(2.35rem,4vw,3.9rem);margin-bottom:14px}
+.geometry-intro-copy h1{font-size:clamp(2.35rem,3.75vw,3.5rem);margin-bottom:12px}
 .geometry-intro-copy .geometry-tagline{font-size:clamp(1rem,1.55vw,1.18rem);font-weight:600;margin-bottom:16px}
 .geometry-intro-copy p{max-width:64ch}
 .geometry-calculator{padding-top:26px;padding-bottom:36px}
 .geometry-calculator h2{font-size:clamp(1.6rem,2.6vw,2.2rem);margin:0 0 14px}
 .geometry-calculator #calculator-frame{border:0;display:block;width:100%;height:1000px}
 .geometry-calculator .note{margin-top:18px}
-@media(max-width:900px){.geometry-intro-inner{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:22px}.geometry-intro-copy p{font-size:14px}.geometry-intro-copy .geometry-tagline{font-size:1rem;margin-bottom:10px}.geometry-intro-copy h1{font-size:clamp(2rem,4vw,3rem);margin-bottom:10px}}
-@media(max-width:650px){.geometry-intro-inner{grid-template-columns:minmax(0,1fr);gap:14px;padding-block:16px}.geometry-intro-copy{grid-row:1;padding:0}.geometry-intro-photo{width:100%;max-width:440px;justify-self:center}.geometry-calculator{padding-top:20px;padding-bottom:24px}.geometry-calculator h2{padding-inline:12px}}
+@media(max-width:900px){.geometry-intro-inner{grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:22px}.geometry-intro-copy p{font-size:14px}.geometry-intro-copy .geometry-tagline{font-size:1rem;margin-bottom:10px}.geometry-intro-copy h1{font-size:clamp(2rem,4vw,3rem);margin-bottom:10px}}
+@media(max-width:650px){.geometry-intro-inner{grid-template-columns:minmax(0,1fr);gap:14px;padding-block:16px}.geometry-intro-copy{grid-row:1;padding:0}.geometry-intro-photo{width:100%;max-width:330px;justify-self:center}.geometry-calculator{padding-top:20px;padding-bottom:24px}.geometry-calculator h2{padding-inline:12px}}
