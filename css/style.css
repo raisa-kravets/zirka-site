@@ -37,7 +37,7 @@ p{max-width:72ch}
 .more-links a{display:block;padding:9px 10px}
 .more-links a:hover,.more-links a[aria-current=page]{background:var(--cream)}
 .menu-toggle{display:none}
-.hero{position:relative;display:flex;align-items:center;min-height:clamp(520px,78vh,780px);background-color:var(--walnut);background-image:linear-gradient(90deg,rgba(32,23,18,.72) 0%,rgba(32,23,18,.48) 37%,rgba(32,23,18,.12) 70%,rgba(32,23,18,.02) 100%),url("../img/fon-hero23.png");background-size:cover;background-position:center left;background-repeat:no-repeat;border-bottom:1px solid var(--line)}
+.hero{position:relative;display:flex;align-items:center;min-height:calc(100vh - var(--hero-header-height,89px));min-height:calc(100svh - var(--hero-header-height,89px));background-color:var(--walnut);background-image:linear-gradient(90deg,rgba(32,23,18,.72) 0%,rgba(32,23,18,.48) 37%,rgba(32,23,18,.12) 70%,rgba(32,23,18,.02) 100%),url("../img/fon-hero23.png");background-size:cover;background-position:center left;background-repeat:no-repeat;border-bottom:1px solid var(--line)}
 .hero-inner{width:100%;max-width:var(--content);margin:auto;padding-inline:32px;display:flex;align-items:center}
 .hero-copy{padding:65px 0;max-width:660px;color:#fff;align-self:center}
 .hero-kicker{font-size:1rem;font-weight:600;color:var(--gold);margin-bottom:20px}
@@ -121,6 +121,7 @@ p{max-width:72ch}
 .lightbox button{font:inherit;color:var(--walnut);background:transparent;border:1px solid var(--line);padding:6px 12px;cursor:pointer}
 @media(max-width:1160px){.nav-container{padding:10px 22px}.logo-crop{width:140px;height:50px}.logo-crop img{width:184px}.site-nav{gap:12px;font-size:12.5px}}
 @media(max-width:980px){
+ .hero{--hero-header-height:71px}
  .nav-container{min-height:68px;flex-wrap:wrap;gap:0}
  .menu-toggle{display:inline-flex;align-items:center;gap:9px;font:600 14px var(--sans);border:1px solid var(--line);background:white;color:var(--walnut);padding:10px 13px;cursor:pointer}
  .menu-icon{display:inline-block;width:18px;height:12px;border-block:2px solid currentColor;position:relative}
@@ -146,7 +147,7 @@ p{max-width:72ch}
  .nav-container{padding:8px 18px;min-height:62px}
  .logo-crop{width:128px;height:47px}.logo-crop img{width:168px}
  .site-nav.open{max-height:calc(100dvh - 62px);overflow-y:auto}
- .hero{min-height:clamp(470px,72svh,620px);background-position:center;background-image:linear-gradient(90deg,rgba(32,23,18,.77),rgba(32,23,18,.33)),url("../img/fon-hero23.png")}
+ .hero{--hero-header-height:64px;background-position:center;background-image:linear-gradient(90deg,rgba(32,23,18,.77),rgba(32,23,18,.33)),url("../img/fon-hero23.png")}
  .hero-inner{padding-inline:20px}
  .hero-copy{padding:40px 0}
  .hero-kicker{font-size:.9rem;margin-bottom:13px}
