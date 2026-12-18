@@ -19,13 +19,25 @@
  const frame=document.getElementById('calculator-frame');
  if(frame){
   let observer;
-  frame.addEventListener('load',()=>{
+  const setup=()=>{
    try{
-    const doc=frame.contentDocument;
+    const doc=frame.contentDocument, main=doc?.querySelector('main'), head=doc?.querySelector('header');
+    if(!main)return;
     observer?.disconnect();
-    const sync=()=>{const main=doc.querySelector('main'),head=doc.querySelector('header');if(main&&head)frame.style.height=Math.ceil(main.getBoundingClientRect().height+head.getBoundingClientRect().height+8)+'px'};
-    observer=new ResizeObserver(sync);observer.observe(doc.querySelector('main'));observer.observe(doc.querySelector('header'));sync();
-   }catch(e){/* direct standalone link remains available */}
-  });
+    if(frame.dataset.embed==='inline'&&!doc.getElementById('inline-calculator-style')){
+     const style=doc.createElement('style');
+     style.id='inline-calculator-style';
+     style.textContent='body{background:transparent!important}header,main>footer{display:none!important}main{max-width:none!important;margin:0!important;padding:0!important}';
+     doc.head.append(style);
+    }
+    const sync=()=>{
+     const height=Math.ceil(main.getBoundingClientRect().bottom+8);
+     if(height>0&&Math.abs(frame.getBoundingClientRect().height-height)>1)frame.style.height=height+'px';
+    };
+    observer=new ResizeObserver(sync);observer.observe(main);if(head)observer.observe(head);sync();
+   }catch(e){/* keep the calculator visible at the default frame height */}
+  };
+  frame.addEventListener('load',setup);
+  if(frame.contentDocument?.readyState==='complete')setup();
  }
 })();
