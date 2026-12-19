@@ -354,3 +354,20 @@ p{max-width:72ch}
  .footer-grid a{overflow-wrap:anywhere}
  .workshop-guide-links a{overflow-wrap:anywhere}
 }
+
+/* Workshop card rhythm: align the content and action on each grid row. */
+.workshop-grid:not(.is-filtered) .workshop-card{height:100%}
+.workshop-card-copy{min-width:0;flex:1 1 auto}
+.workshop-card-title{gap:9px}
+.workshop-card h2{min-block-size:2.48em;overflow-wrap:break-word}
+.workshop-open{margin-top:auto;align-self:flex-start}
+.workshop-preview{flex-shrink:0;aspect-ratio:4/3;max-height:none}
+.workshop-preview img{object-fit:contain}
+.workshop-card[data-category="spiders"] .workshop-preview img,
+.workshop-card[data-category="didukh"] .workshop-preview img{object-position:center 20%}
+.workshop-card[data-category="spiders"] .workshop-preview:hover img,
+.workshop-card[data-category="didukh"] .workshop-preview:hover img{transform:none}
+.workshop-grid.is-filtered .workshop-card h2{min-block-size:0}
+@media(max-width:600px){
+ .workshop-card h2{min-block-size:0}
+}
