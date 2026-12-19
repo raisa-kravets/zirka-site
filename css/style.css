@@ -407,7 +407,7 @@ p{max-width:72ch}
  .hero .button.secondary { background: rgba(255,255,255,.07); border-color: #e9d6b6; color: #fff; }
  .hero .button.secondary:hover { background: #fff; color: var(--walnut); }
 }
-@media (max-width: 420px) {
+@media (max-width: 480px) {
  .hero-actions { grid-template-columns: 1fr; }
  .hero-copy { padding-bottom: 26px; }
 }
