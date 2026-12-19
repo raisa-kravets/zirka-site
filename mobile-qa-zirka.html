@@ -1,0 +1,65 @@
+<!doctype html><html lang="uk"><meta charset="utf-8"><title>ziRKa — перевірка адаптивності</title>
+<style>body{font:15px system-ui;margin:16px}button,select{font:inherit;padding:8px}#screen{border:2px solid #594333;display:block;max-width:none;height:800px}pre{white-space:pre-wrap;max-width:100%;line-height:1.45}#report{margin-bottom:20px}label{margin-right:10px}</style>
+<h1>Перевірка адаптивності ziRKa</h1><button id="run">Перевірити всі сторінки й моделі</button> <label>Ширина <select id="width"><option>320</option><option>360</option><option selected>390</option><option>430</option><option>768</option><option>1024</option><option>1440</option></select></label><label>Сторінка <select id="page"></select></label><button id="show">Показати сторінку</button>
+<pre id="report">Готово до перевірки</pre><iframe id="screen" title="Перегляд сторінки" width="390" src="geometry.html"></iframe>
+<script>
+const pages=['index','collections','traditions','geometry','workshop','lab','about'];
+const widths=[320,360,390,430,768,1024,1440];
+const $=id=>document.getElementById(id), screen=$('screen'), report=$('report');
+$('page').innerHTML=pages.map(p=>'<option>'+p+'</option>').join('');$('page').value='geometry';
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const raf=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+async function load(page,w){
+ screen.width=w;
+ await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(new Error('timeout '+page+' '+w)),15000);screen.onload=()=>{clearTimeout(timer);resolve()};screen.src=page+'.html?mobileqa='+Date.now()});
+ const doc=screen.contentDocument;
+ await Promise.race([doc.fonts.ready,wait(2500)]);
+ await raf();
+ return doc;
+}
+const over=doc=>{const v=doc.documentElement.clientWidth,s=doc.documentElement.scrollWidth;return s>v+1?s+' > '+v:null};
+const visible=(e)=>e&&e.getClientRects().length>0&&e.ownerDocument.defaultView.getComputedStyle(e).visibility!=='hidden';
+$('show').onclick=async()=>{await load($('page').value,Number($('width').value));report.textContent='Перегляд: '+$('page').value+' · '+$('width').value+' px';};
+$('run').onclick=async()=>{
+ $('run').disabled=$('show').disabled=true;let issues=[],checked=0,models=0,navs=0,calcInputs=0;
+ function log(s){report.textContent=s+'\nСторінок: '+checked+' / '+(pages.length*widths.length)+'; моделей: '+models+'; меню: '+navs+'; введення: '+calcInputs+'; проблем: '+issues.length+'\n'+issues.join('\n')}
+ function check(condition,msg){if(!condition)issues.push(msg)}
+ try{
+ for(const w of widths){
+  for(const page of pages){
+   log('Перевіряється '+w+' px · '+page);
+   const d=await load(page,w);checked++;
+   check(!over(d),w+' '+page+' overflow '+over(d));
+   const menu=d.querySelector('.menu-toggle'),nav=d.querySelector('.site-nav');
+   if(w<=980&&menu&&nav){check(visible(menu)&&!visible(nav),w+' '+page+' mobile menu collapsed');menu.click();await raf();check(visible(nav)&&!over(d)&&menu.getAttribute('aria-expanded')==='true',w+' '+page+' mobile menu open');menu.click();check(!visible(nav),w+' '+page+' mobile menu closed');navs++}
+   if(page==='workshop'){const filters=[...d.querySelectorAll('.workshop-filter')];for(const b of filters){b.click();await raf();check(!over(d),w+' workshop filter '+b.textContent+' overflow '+over(d));}filters[0]?.click()}
+   if(page!=='geometry')continue;
+   const f=d.querySelector('#calculator-frame');let c=f.contentDocument;
+   for(let attempts=0;attempts<50&&!c.querySelector('#modelSelect');attempts++){await wait(100);c=f.contentDocument}
+   const sel=c.querySelector('#modelSelect'), list=[...c.querySelectorAll('#nav [data-model]')];
+   check(sel&&list.length===15,w+' calculator missing models');
+   if(!sel)continue;
+   const compact=c.documentElement.clientWidth<=900;
+   check(visible(sel)===compact,w+' calculator selector layout');
+   check(visible(list[0])!==compact,w+' calculator desktop list layout');
+   check(c.querySelector('#nav').scrollWidth<=c.querySelector('#nav').clientWidth+1,w+' calculator horizontal menu');
+   for(let i=0;i<sel.options.length;i++){
+    if(compact){sel.value=String(i);sel.dispatchEvent(new c.defaultView.Event('change',{bubbles:true}))}else list[i].click();
+    await raf();models++;
+    const title=c.querySelector('#panel h2')?.textContent;
+    check(title===sel.options[i].textContent,w+' model '+i+' title mismatch');
+    check(c.querySelector('#result')?.textContent.trim(),w+' model '+i+' empty calculation');
+    check(!over(c),w+' model '+i+' overflow '+over(c));
+    check(!over(d),w+' model '+i+' main overflow '+over(d));
+    const result=c.querySelector('#result'), tables=[...result.querySelectorAll('table')];
+    for(const t of tables)check(t.getBoundingClientRect().right<=c.documentElement.clientWidth+1,w+' model '+i+' table out of viewport');
+    const last=c.querySelector('.actions');if(last)check(last.getBoundingClientRect().bottom<=f.clientHeight+2,w+' model '+i+' iframe height clipped');
+    if(i===0){const field=c.querySelector('#v0');let before=result.textContent;field.value='8';field.dispatchEvent(new c.defaultView.Event('input',{bubbles:true}));check(result.textContent!==before,w+' calculation not updated');calcInputs++}
+   }
+  }
+ }
+ log('ЗАВЕРШЕНО');document.title='QA '+(issues.length?'FAIL':'PASS')+' ('+issues.length+')';
+ }catch(e){issues.push(String(e));log('ПОМИЛКА');document.title='QA FAIL'}
+ finally{$('run').disabled=$('show').disabled=false;}
+};
+</script></html>
