@@ -456,3 +456,11 @@ main#main {
 #zirky .work-photo, #compositions .work-photo { aspect-ratio: 4 / 3; }
 /* Small non-destructive tone correction preserves every straw edge. */
 img[src$="pavuk-obiemnyi-retouch.webp"] { filter: sepia(.07) brightness(.95); }
+
+/* 3D laboratory: equal card heights and aligned text in multi-column rows. */
+.lab-directions { align-items: stretch; }
+.lab-directions .info-card { min-width: 0; }
+@media (min-width: 651px) {
+ .lab-directions { grid-auto-rows: 1fr; }
+ .lab-directions .info-card h3 { min-height: 2.4em; line-height: 1.2; }
+}
