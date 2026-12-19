@@ -418,3 +418,18 @@ p{max-width:72ch}
 @media (max-width: 650px) {
  .geometry-feature .feature-photo { max-height: none; }
 }
+
+
+/* Explicit content surface keeps text legible in mobile browsers that recolor
+   the document canvas despite the declared light color scheme. */
+html, body { color-scheme: only light; background-color: var(--paper); }
+body,
+main#main {
+ background-color: var(--paper);
+ background-image: linear-gradient(var(--paper), var(--paper));
+ color: var(--walnut);
+}
+@media (max-width: 650px) {
+ .hero-copy { padding-top: calc(var(--hero-photo-height) - 39px); }
+ .hero-kicker { text-shadow: 0 1px 5px rgba(32,23,18,.65); }
+}
